@@ -1,0 +1,52 @@
+name: GridPin
+version: "0.1.0"
+slug: gridpin
+description: Offline address lookup with optional country datasets or your own GridPin file.
+url: https://github.com/gmrizzo/haos-gridpin/tree/main/gridpin
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/gmrizzo/haos-gridpin
+startup: application
+boot: auto
+map:
+  - type: app_config
+    read_only: true
+backup_exclude:
+  - "*.part"
+options:
+  source: community
+  countries:
+    au: false
+    be: false
+    br: false
+    ca: false
+    cz: false
+    de: false
+    es: false
+    fr: false
+    it: false
+    mx: false
+    nl: false
+    nz: false
+    pl: false
+    rs: false
+    us: false
+schema:
+  source: list(community|custom)
+  countries:
+    au: bool
+    be: bool
+    br: bool
+    ca: bool
+    cz: bool
+    de: bool
+    es: bool
+    fr: bool
+    it: bool
+    mx: bool
+    nl: bool
+    nz: bool
+    pl: bool
+    rs: bool
+    us: bool

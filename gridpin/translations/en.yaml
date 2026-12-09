@@ -1,0 +1,38 @@
+configuration:
+  source:
+    name: Data source
+    description: "Use community to download selected countries, or custom to read your own sheet.bin."
+  countries:
+    name: Countries
+    description: "Enable one or more countries for the Community datasets."
+    fields:
+      au:
+        name: Australia
+      be:
+        name: Belgium
+      br:
+        name: Brazil
+      ca:
+        name: Canada
+      cz:
+        name: Czechia
+      de:
+        name: Germany
+      es:
+        name: Spain
+      fr:
+        name: France
+      it:
+        name: Italy
+      mx:
+        name: Mexico
+      nl:
+        name: Netherlands
+      nz:
+        name: New Zealand
+      pl:
+        name: Poland
+      rs:
+        name: Serbia
+      us:
+        name: United States

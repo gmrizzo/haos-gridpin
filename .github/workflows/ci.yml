@@ -1,0 +1,39 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.arch }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        if: matrix.arch == 'arm64'
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build and verify the image
+        env:
+          PLATFORM: linux/${{ matrix.arch }}
+        run: |
+          set -o pipefail
+          version=$(ruby -ryaml -e 'puts YAML.safe_load(File.read("gridpin/config.yaml")).fetch("version")')
+          docker buildx build --platform "$PLATFORM" --load --build-arg BUILD_VERSION="$version" -t haos-gridpin:ci gridpin
+          docker run --rm --platform "$PLATFORM" --network none --env GRIDPIN_HOME=/tmp/sheets \
+            --entrypoint /usr/local/bin/gridpin haos-gridpin:ci sheets list --json | ruby tests/check_metadata.rb
+          python3 tests/smoke_image.py haos-gridpin:ci "$PLATFORM"

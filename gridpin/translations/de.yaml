@@ -1,0 +1,38 @@
+configuration:
+  source:
+    name: Datenquelle
+    description: "Mit „community“ die ausgewählten Länder herunterladen oder mit „custom“ eine eigene sheet.bin verwenden."
+  countries:
+    name: Länder
+    description: "Ein oder mehrere Länder für die Community-Datensätze aktivieren."
+    fields:
+      au:
+        name: Australien
+      be:
+        name: Belgien
+      br:
+        name: Brasilien
+      ca:
+        name: Kanada
+      cz:
+        name: Tschechien
+      de:
+        name: Deutschland
+      es:
+        name: Spanien
+      fr:
+        name: Frankreich
+      it:
+        name: Italien
+      mx:
+        name: Mexiko
+      nl:
+        name: Niederlande
+      nz:
+        name: Neuseeland
+      pl:
+        name: Polen
+      rs:
+        name: Serbien
+      us:
+        name: Vereinigte Staaten

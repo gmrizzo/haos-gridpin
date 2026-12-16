@@ -1,6 +1,6 @@
 FROM ghcr.io/gridpin/gridpin:engine-0.12.0@sha256:e50de2f0ed5e330e23aad5b922c56a635cdaf5cd34d35a4a572ad3c04e2e2b51 AS engine-amd64
 
-FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS base
+FROM python:3.15-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS base
 
 FROM base AS engine-arm64
 ADD --checksum=sha256:d76a4a66483a892137744222c293b9ac1ebb51b1548ec84cef2121021bdaf6a8 \

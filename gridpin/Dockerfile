@@ -1,4 +1,4 @@
-FROM ghcr.io/gridpin/gridpin:engine-0.12.0@sha256:e50de2f0ed5e330e23aad5b922c56a635cdaf5cd34d35a4a572ad3c04e2e2b51 AS engine-amd64
+FROM ghcr.io/gridpin/gridpin:engine-0.14.0@sha256:fb5e68f4a5bd836f1e2b55eab7f74d92530a13cd8a4b4c62dba13b324ea28558 AS engine-amd64
 
 FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS base
 
